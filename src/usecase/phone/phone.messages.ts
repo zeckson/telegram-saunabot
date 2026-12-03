@@ -25,8 +25,8 @@ export const userSentContactAdminNotification = (
 ${blockquote(phone)}
 Проверить пользователя можно по ${verifyLink(from.id, `ссылке`)}`
 
-export const successMessage = (approvedChatsCount = 0) => {
-	if (approvedChatsCount > 0) {
+export const successMessage = (wasApproved = false) => {
+	if (wasApproved) {
 		return fmt`Благодарим! Мы добавили вас в группу. Приятного общения!`
 	}
 	return fmt`Благодарим! Наши админы проверят информацию и добавят вас в группу!`
