@@ -88,14 +88,13 @@ export const rejectStaleRequests: (store: DenoStore, bot: Bot<BotContext>, now =
   backfilled: number
 }>
 
-// src/usecase/access/register-stale-request-cron.ts
-export const registerStaleRequestCron: (bot: Bot<BotContext>) => void
+// cron.ts (top-level Deno.cron, imported by main.ts and server.ts)
 // Deno.cron('reject-stale-access-requests', '0 3 * * *', () => rejectStaleRequests(...))
 ```
 
 ### File Structure
 - Modified: `src/store/access-store.ts`, `src/usecase/join/steps/save-request-to-store.ts` (no signature change, only storage shape), `main.ts`, `server.ts`, `deno.json` (`dev` and `test` tasks).
-- Added: `src/usecase/access/reject-stale-requests.ts`, `src/usecase/access/register-stale-request-cron.ts`, `src/store/access-store_test.ts`, `src/usecase/access/reject-stale-requests_test.ts`.
+- Added: `src/usecase/access/reject-stale-requests.ts`, `cron.ts`, `src/store/access-store_test.ts`, `src/usecase/access/reject-stale-requests_test.ts`.
 
 ### Architecture Diagram
 ```mermaid
@@ -166,7 +165,7 @@ A function declines every pending request older than 7 days and reports counts.
 ### ✓ Step 3: Schedule the daily job in both entry points
 The sweep runs once a day in long polling and on Deno Deploy webhook mode.
 
-- Create `src/usecase/access/register-stale-request-cron.ts` with `registerStaleRequestCron(bot)` that calls `Deno.cron('reject-stale-access-requests', '0 3 * * *', ...)`.
-- Call `registerStaleRequestCron(bot)` at module top level in `main.ts` and `server.ts`.
+- Create `cron.ts` at the project root, next to `main.ts` and `server.ts`, that calls `Deno.cron('reject-stale-access-requests', '0 3 * * *', ...)` at module top level, using the bot from `src/bot.ts`.
+- Import `./cron.ts` at module top level in `main.ts` and `server.ts`.
 - Add `--unstable-cron` to the `dev` and `test` tasks in `deno.json`, matching the existing `--unstable-kv` pattern.
 - Verify locally with `deno task dev` that the job is registered and that the process starts without errors.

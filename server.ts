@@ -1,8 +1,6 @@
 import { bot, DEFAULT_CONFIG, onAfterInit } from './src/bot.ts'
 import { webhookCallback } from './src/deps.ts'
-import { registerStaleRequestCron } from './src/usecase/access/register-stale-request-cron.ts'
-
-registerStaleRequestCron(bot)
+import './cron.ts'
 
 const handleUpdate: (...args: Request[]) => Promise<Response> = webhookCallback(
   bot,
