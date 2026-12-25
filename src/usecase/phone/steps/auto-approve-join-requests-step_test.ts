@@ -1,3 +1,4 @@
+import '../../../util/test-env.ts'
 import { assertEquals, assert } from '@std/assert'
 import { GrammyError } from 'grammy'
 import { Chat } from 'grammy/types'
@@ -7,8 +8,6 @@ import { User } from '../../../type/user.type.ts'
 import { PhoneFlowContext } from '../phone-context.ts'
 import { autoApproveJoinRequestsStep } from './auto-approve-join-requests-step.ts'
 
-Deno.env.set('ADMIN_ID', 'test')
-Deno.env.set('TELEGRAM_TOKEN', 'test')
 
 Deno.test({
 	name: 'autoApproveJoinRequestsStep tests',
