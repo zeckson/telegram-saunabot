@@ -62,8 +62,11 @@ Pending chat join requests that nobody has acted on for 7 days are automatically
 - Register the daily `Deno.cron` in both entry points.
 
 ### Data Models / Contracts
+
 ```ts
 // src/store/access-store.ts
+// noinspection JSAnnotator
+
 export interface PendingRequest {
   chat: Chat
   requestedAt?: number // epoch ms; undefined for legacy records
@@ -73,12 +76,17 @@ class AccessStore {
   request(user: User, chat: Chat): Promise<boolean>        // stores { chat, requestedAt: Date.now() }
   listPendingRequests(userId: number): Promise<Chat[]>      // unchanged return type
   listAllPendingRequests(): Promise<Array<PendingRequest & { userId: number }>>
+
   removeRequest(userId: number, chatId: number): Promise<void>
 }
 
 // src/usecase/access/reject-stale-requests.ts
 export const STALE_REQUEST_AGE_MS = 7 * 24 * 60 * 60 * 1000
-export const rejectStaleRequests: (store: DenoStore, bot: Bot<BotContext>, now = Date.now()) => Promise<{ rejected: number; failed: number; backfilled: number }>
+export const rejectStaleRequests: (store: DenoStore, bot: Bot<BotContext>, now = Date.now()) => Promise<{
+  rejected: number;
+  failed: number;
+  backfilled: number
+}>
 
 // src/usecase/access/register-stale-request-cron.ts
 export const registerStaleRequestCron: (bot: Bot<BotContext>) => void

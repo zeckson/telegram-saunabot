@@ -7,8 +7,8 @@ const LOS_BANNED_ID = `8013457047`
 const NOT_BANNED_ID = `5813219381`
 
 Deno.test({
-  name: 'getBanInfo integration tests',
-  ignore: false
+	name: 'getBanInfo integration tests',
+	ignore: false,
 }, async (t) => {
 	await t.step(
 		`should fetch real data for ID ${LOS_BANNED_ID} (Banned on LOLS)`,

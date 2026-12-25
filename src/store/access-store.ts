@@ -69,7 +69,9 @@ export class AccessStore {
 		return chats
 	}
 
-	async listAllPendingRequests(): Promise<Array<PendingRequest & { userId: number }>> {
+	async listAllPendingRequests(): Promise<
+		Array<PendingRequest & { userId: number }>
+	> {
 		const prefix = [`access`, `request`]
 		const entries = this.store.list<unknown>({ prefix })
 		const requests: Array<PendingRequest & { userId: number }> = []
