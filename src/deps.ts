@@ -14,6 +14,7 @@ export {
 	blockquote,
 	bold,
 	fmt,
+  code,
 	FormattedString,
 	hydrateReply,
 	italic,
